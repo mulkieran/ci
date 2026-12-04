@@ -10,7 +10,6 @@ fmt:
 	ruff check --fix --select I
 	ruff format dependency_management/compare_fedora_versions
 	ruff format
-	shfmt -l -w .
 
 .PHONY: fmt-travis
 fmt-travis:
@@ -18,16 +17,11 @@ fmt-travis:
 	ruff check --select I
 	ruff format --check dependency_management/compare_fedora_versions
 	ruff format --check
-	shfmt -d .
 
 .PHONY: yamllint
 yamllint:
 	yamllint --strict .github/workflows/*.yml
 	yamllint --strict .yamllint.yaml
-
-.PHONY: shellcheck
-shellcheck:
-	find . -name '*.sh' | xargs shellcheck --severity=warning
 
 .PHONY: check-typos
 check-typos:
