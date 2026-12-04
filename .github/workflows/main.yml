@@ -14,7 +14,6 @@ jobs:
     strategy:
       matrix:
         include:
-          # MANDATORY CHECKS USING CURRENT DEVELOPMENT INTERPRETER
           - dependencies: >
               libatomic
               python3-build
@@ -31,14 +30,9 @@ jobs:
             task: PATH=${PATH}:/github/home/.local/bin make -f Makefile lint
           - dependencies: >
               ruff
-              shfmt
             task: make -f Makefile fmt-travis
-          - dependencies: >
-              findutils
-              ShellCheck
-            task: make -f Makefile shellcheck
     runs-on: ubuntu-latest
-    container: fedora:44  # CURRENT DEVELOPMENT ENVIRONMENT
+    container: fedora:45  # CURRENT DEVELOPMENT ENVIRONMENT
     steps:
       - uses: actions/checkout@v6
         with:
@@ -57,9 +51,9 @@ jobs:
   general_checks:
     uses: stratis-storage/github-actions/.github/workflows/reusable_general.yml@master
     with:
-      fedora-container-image-number: 44  # CURRENT DEVELOPMENT ENVIRONMENT
+      fedora-container-image-number: 45  # CURRENT DEVELOPMENT ENVIRONMENT
 
   commit-checks:
     uses: stratis-storage/github-actions/.github/workflows/commits.yml@master
     with:
-      fedora-container-image-number: 44  # CURRENT DEVELOPMENT ENVIRONMENT
+      fedora-container-image-number: 45  # CURRENT DEVELOPMENT ENVIRONMENT
