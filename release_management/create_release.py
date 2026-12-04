@@ -211,11 +211,7 @@ class RustCrates:
         if namespace.no_release:
             return
 
-        push_git_url = (
-            repository.geturl() if namespace.git_repo is None else namespace.git_repo
-        )
-
-        dry_run_caller("__main__._push_tag", lambda: _push_tag(push_git_url, tag))
+        dry_run_caller("__main__._push_tag", lambda: _push_tag(namespace.git_repo, tag))
 
         dry_run_caller(
             "__main__.create_release",
@@ -303,11 +299,7 @@ class PythonPackages:
         if namespace.no_release:
             return
 
-        push_git_url = (
-            repository.geturl() if namespace.git_repo is None else namespace.git_repo
-        )
-
-        dry_run_caller("__main__._push_tag", lambda: _push_tag(push_git_url, tag))
+        dry_run_caller("__main__._push_tag", lambda: _push_tag(namespace.git_repo, tag))
 
         dry_run_caller(
             "__main__.create_release",
@@ -404,9 +396,7 @@ def _get_parser():
         help="stop before pushing any changes to GitHub repo",
     )
 
-    parser.add_argument(
-        "--git-repo", dest="git_repo", help="Git repository URL for tag push"
-    )
+    parser.add_argument("git_repo", help="Git repository URL for tag push")
 
     subparsers = parser.add_subparsers(title="subcommands", required=True)
 
